@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Top Movies</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 30px; text-align: center; }
+    .movie-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .card { background: white; border-radius: 10px; padding: 10px; width: 200px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    img { border-radius: 10px; width: 100%; height: 300px; object-fit: cover; }
+    select, button { padding: 8px; margin: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🏆 Top {{count}} Movies</h1>
+  <form method="POST">
+    <label>Select how many movies to show:</label>
+    <select name="count">
+      {% for n in [5,10,20,30,50] %}
+        <option value="{{n}}" {% if n == count %}selected{% endif %}>Top {{n}}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Show</button>
+  </form>
+
+  <div class="movie-grid">
+    {% for movie in movies %}
+      <div class="card">
+        <img src="{{movie.poster}}" alt="Poster">
+        <h3>{{movie.title}}</h3>
+        <p>{{movie.genres}}</p>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
